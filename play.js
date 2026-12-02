@@ -7,16 +7,11 @@ const touch=document.querySelector("#touch");
 let engineError="";
 const engine=new Engine({canvas,canvasResizePolicy:0,executable:"engine",onPrintError(line){console.error(line);if(/FATAL|Couldn't load project|Could not load project|Cannot open project|not ECFG/i.test(String(line))) engineError=String(line);}});
 async function octPack(){
-  const paths=["october-part-00.bin","october-part-01.bin"];
-  const parts=await Promise.all(paths.map(async(path)=>{
-    const response=await fetch(path);
-    if(!response.ok) throw new Error("Game package download failed.");
-    return new Uint8Array(await response.arrayBuffer());
-  }));
-  const all=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
-  let at=0;for(const part of parts){all.set(part,at);at+=part.length;}
-  if(all.length!==38768940) throw new Error("Game package was incomplete ("+all.length+" bytes).");
-  return all;
+  const response=await fetch("woods.pck");
+  if(!response.ok)throw new Error("The woods could not be downloaded.");
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length!==14581984)throw new Error("The woods download was incomplete.");
+  return bytes;
 }
 launch.addEventListener("click",async()=>{
   launch.disabled=true;
@@ -35,9 +30,15 @@ launch.addEventListener("click",async()=>{
       }return nativeFetch(resource,options);
     };
     try{
-      await Promise.race([Promise.all([engine.init("engine"),octPack().then(pack=>engine.preloadFile(pack,"october.pck"))]),new Promise((_,reject)=>setTimeout(()=>reject(new Error("The browser engine took too long to load.")),90000))]);
+      let timer;
+      try{
+        await Promise.race([engine.init("engine"),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("The browser engine took too long to load.")),90000)})]);
+      }finally{clearTimeout(timer);}
     }finally{window.fetch=realFetch;}
-    await engine.start({canvas,args:["--main-pack","october.pck"]});
+    statusText.textContent="Loading game data…";
+    engine.copyToFS("woods.pck",await octPack());
+    statusText.textContent="Starting the playtest…";
+    await engine.start({canvas,args:["--main-pack","woods.pck","--max-fps","45"]});
     if(engineError)throw new Error(engineError);
     loading.hidden=true;
     document.body.classList.add("playing");
