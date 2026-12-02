@@ -1,0 +1,8 @@
+Fonts
+
+Pixelify Sans — SIL Open Font License 1.1. https://github.com/google/fonts/tree/main/ofl/pixelifysans
+Marcellus — SIL Open Font License 1.1. https://github.com/google/fonts/tree/main/ofl/marcellus
+Roboto Slab — Apache License 2.0. https://github.com/google/fonts/tree/main/apache/robotoslab
+Mahala Roadside — custom MAHALA display font; see MahalaRoadside-Permission.txt.
+
+Full license texts accompany this file. Third-party font licenses are separate from the MAHALA playtest notice.

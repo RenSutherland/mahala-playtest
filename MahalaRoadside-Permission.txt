@@ -1,0 +1,3 @@
+Copyright 2026 MAHALA project. Original pixel typeface.
+Copyright holder grants permission to use, modify, embed and distribute this font, including commercial use.
+Permission text supplied in build_font.py.

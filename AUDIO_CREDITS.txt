@@ -1,0 +1,23 @@
+MAHALA audio credits
+
+Music from StockTune, supplied by Ren Sutherland:
+- Ghosts Of Silent Valley
+- Midnight Forest Banjo Echoes
+- Whispering Ancient Forest Spirits
+
+StockTune describes its music as public-domain content available for personal and commercial use. https://stocktune.com/info/terms
+The source recordings are unchanged; they loop in the game. No endorsement is implied.
+
+Bird ambience: Ambient Bird Sounds by isaiah658, CC0 1.0 Universal.
+https://opengameart.org/content/ambient-bird-sounds
+https://creativecommons.org/publicdomain/zero/1.0/
+Modified: high-pass filtering, crossfaded loop and Ogg encoding.
+
+Creek ambience: stream1.ogg from Stream Sounds by kurt, CC BY 3.0.
+https://opengameart.org/content/stream-sounds
+https://creativecommons.org/licenses/by/3.0/
+Modified: frequency filtering, gain adjustment, crossfaded loop and Ogg encoding.
+No endorsement by the sound authors is implied.
+
+Crow caw by zeroisnotnull, CC0. https://opengameart.org/content/crow-caw
+Source crow_caw.wav, unchanged.
